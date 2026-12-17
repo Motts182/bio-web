@@ -28,6 +28,19 @@
         }
     })
 
+    var headerVideo = document.getElementById('video');
+    if (headerVideo) {
+        headerVideo.addEventListener('ended', function() {
+            headerVideo.currentTime = 0;
+            var replay = headerVideo.play();
+            if (replay && typeof replay.catch === 'function') {
+                replay.catch(function(error) {
+                    console.error('Could not restart the header video.', error);
+                });
+            }
+        });
+    }
+
      $("#instagram").click(function(event){ 
        //console.log("instagram");
        window.location.href  = "https://www.instagram.com/bioraptorentertainment/"; 
